@@ -1,0 +1,96 @@
+# Opt-out corpus: expected<TAB>message<TAB>source. expected = certain (blocklisted at once),
+# suspected (held for the operator) or none. Matched with the DEFAULT keywords and phrases. Zero false positives:
+# nothing that is not a removal request may be «certain». Add every misclassified real reply here.
+certain	توقف	review probe
+certain	STOP	review probe
+certain	توقّف من فضلك	review probe
+certain	أوقفوا الرسائل	review probe
+certain	الرجاء الإزالة من القائمة	review probe
+certain	لا أرغب بالتواصل	review probe
+certain	unsubscribe	review probe
+certain	Please remove me from your list	review probe
+certain	لا أرغب	review probe
+certain	ازالة رقمي	review probe
+suspected	ممكن إلغاء الاجتماع وتأجيله؟	review probe
+suspected	لا أرغب حالياً، تواصلوا بعد شهرين	review probe
+suspected	please don't stop sending	review probe
+suspected	ما سياسة الإلغاء عندكم؟	review probe
+suspected	إلغاء الطلب الأخير فقط	review probe
+suspected	نريد إلغاء اشتراكنا في الخطة الأساسية والانتقال للمحترفة	review probe
+suspected	هل أستطيع إلغاء العقد بعد سنة؟	review probe
+suspected	لا أرغب في الخطة الأساسية، أريد المحترفة	review probe
+certain	توقفوا عن الاتصال على هذا الرقم واستخدموا 0551234567	review probe (early false negative)
+suspected	stop by our office next week	review probe
+none	ليس الآن، تواصلوا بعد شهرين	review probe
+none	مهتم، أرسلوا التفاصيل والأسعار	review probe
+none	ما هي المنصة بالضبط؟	review probe
+none	كم السعر؟	review probe
+none	شكراً لكم، ليس لدينا حاجة حالياً	review probe
+none	Not interested, thanks	review probe
+none	لا	review probe
+none	لا شكراً	review probe
+certain	الرجاء عدم إرسال رسائل مرة أخرى	review probe (early false negative)
+certain	خلاص لا تراسلوني	review probe (early false negative)
+certain	Remove me	review probe
+certain	لا تتصلوا بي مرة ثانية	review probe (early false negative)
+certain	ازالتي من القائمة لو سمحت	review probe (early false negative)
+certain	stop	review probe
+certain	Stop.	review probe
+certain	نرغب في إلغاء الاشتراك	review probe
+certain	لا ترسلوا لي أي رسائل	negation rule
+certain	عدم الاتصال بي نهائياً	negation rule
+certain	توقفوا من فضلكم	keyword with a suffix
+certain	توقفي	keyword with a suffix
+certain	احذفوني من قائمتكم	phrase
+certain	لا، لا تراسلوني	emphasis is not a negation
+certain	لا أريد أي تواصل	phrase
+certain	لا ترسلوا لي رسائل بعد الآن	«بعد الآن» = any more, not later
+certain	لا تراسلوني بعد اليوم	«بعد اليوم» = any more
+certain	أرجو عدم التواصل معي نهائياً	phrase
+certain	رجاءً أوقفوا التواصل	phrase
+certain	لا أريد أي تواصل من جهتكم	phrase
+certain	STOP please	short form
+certain	unsubscribe me	short form
+certain	لا تتواصلوا معي	phrase
+certain	توقف لو سمحت	short form
+certain	إلغاء الاشتراك	exact phrase
+certain	ازالة	exact keyword
+certain	أوقفوا الرسائل من فضلكم	phrase
+certain	اوقف الرسائل	phrase without hamza
+certain	لا ترسلون لي شيء	negation rule, dialect form
+certain	ارجو ازالة رقمي	phrase
+certain	توقفوا عن ازعاجنا	phrase
+certain	لا تراسلوني على هذا الرقم، راسلوا م. سعد على 0559876543	phrase: this number is removed
+certain	Please stop	short form
+suspected	لا تراسلوني الآن، بعد رمضان	deferred
+suspected	لماذا لا تتصلون بي؟	a question
+suspected	توقفنا عن العمل في المشروع حالياً	a keyword hit, not a request
+suspected	ممكن توقفون الرسائل؟	a question
+suspected	نحتاج إلغاء موعد الغد	a keyword hit about something else
+suspected	هل يمكن إزالة اسم الشركة القديم من العرض؟	a question
+suspected	لا تتصلوا قبل الساعة العاشرة	a condition on when to call
+suspected	لا ترسل السعر قبل الاجتماع	an instruction about an object
+suspected	لا ترسلوا شيئاً قبل موافقة المدير	a condition
+suspected	لا تتصلوا الآن، أنا في اجتماع	not now
+suspected	أرجو الإلغاء	a bare keyword with an unknown object
+none	أنا لا أتصل بأرقام مجهولة	first person, not «لا تتصلوا»
+none	لا تتردد في التواصل معنا	not a verb of messaging after «لا»
+none	أرسلوا لي العرض على البريد	no negation
+none	أرسلوا العرض على الإيميل	no negation
+none	نعم مهتمين، متى يمكن الاجتماع؟	interested
+none	شكراً، سنتواصل معكم لاحقاً	a follow-up promise
+none	لا مانع من التواصل معنا	«لا مانع» = no objection
+none	ما عندنا مشاريع حالياً	not now, nothing to stop
+none	الأسعار مرتفعة	an objection
+none	لا يوجد لدينا اهتمام	not interested is not a removal request
+none	تواصلوا مع مدير المشاريع م. خالد 0551234567	a redirect
+none	أرسلوا لي الكتيب	a request
+none	لا تتأخروا بالرد	not a verb of messaging
+none	لا شكرا لسنا مهتمين	not interested
+none	مو مهتمين، شكراً	not interested
+none	ممكن ترسلون لي العرض؟	a request
+none	تمام، لا تنسوا ترسلون العرض	«لا تنسوا» is not a verb of messaging
+none	عدم الرد يعني عدم الاهتمام	«عدم الرد» is not about messaging us
+none	وعليكم السلام، من أنتم؟	a question
+none	stopwatch	not a word match
+none	أوقات الدوام؟	«أوقات» is not «أوقفوا»

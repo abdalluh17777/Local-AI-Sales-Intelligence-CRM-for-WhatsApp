@@ -1,0 +1,272 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./fonts.css";
+
+/*
+ * Design tokens (docs/DESIGN.md section 6). The CSS custom properties below are the source of truth; Tailwind
+ * utilities map to them in the @theme block. Theme: <html data-theme="light|dark|auto">, set before first paint by
+ * public/theme-init.js and afterwards by src/lib/theme.tsx. "auto" follows prefers-color-scheme.
+ *
+ * Naming in Tailwind classes:
+ *   brand accent ........ bg-primary / text-primary / text-primary-foreground (= --accent / --accent-ink)
+ *                         bg-brand-soft (= --accent-soft), text-brand (= --accent)
+ *   shadcn "accent" ..... the neutral hover surface (bg-accent = --surface-2), NOT the brand colour
+ *   surfaces ............ bg-bg, bg-surface, bg-surface-2, bg-card, bg-popover
+ *   text ................ text-foreground (--text), text-muted-foreground (--text-2), text-faint (--text-3)
+ *   status .............. text-ok/bg-ok-soft, text-info/bg-info-soft, text-warn/bg-warn-soft, text-bad/bg-bad-soft
+ */
+
+/* Dark variant for shadcn's `dark:` classes: explicit dark theme, or "auto" when the system is dark. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where([data-theme="auto"], [data-theme="auto"] *) {
+      @slot;
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+
+  --bg: #f7f7f8;
+  --surface: #ffffff;
+  --surface-2: #f1f1f3;
+  --border: #e4e4e7;
+  --input: #d4d4d8;
+  --text: #18181b;
+  --text-2: #52525b;
+  --text-3: #a1a1aa;
+
+  /* Brand accent. Contrast: #136b4e on #ffffff 6.5:1; #ffffff on #136b4e 6.5:1. */
+  --accent: #136b4e;
+  --accent-hover: #0c5039;
+  --accent-ink: #ffffff;
+  --accent-soft: #e8f8f0;
+
+  --ok: #15803d;
+  --info: #1d4ed8;
+  --warn: #b45309;
+  --bad: #b91c1c;
+  --soft-mix: 10%;
+
+  --elevation-pop: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px rgb(0 0 0 / 0.1);
+  --overlay: rgb(9 9 11 / 0.45);
+
+  /* Aliases (same values, alternative names) */
+  --text-muted: var(--text-2);
+  --accent-foreground: var(--accent-ink);
+  --danger: var(--bad);
+
+  --radius: 12px;
+  --radius-chip: 8px;
+  --sidebar-width: 248px;
+  --sidebar-rail: 64px;
+  --topbar-height: 56px;
+}
+
+/* Dark tokens: written twice on purpose (explicit dark, and "auto" under a dark system preference). */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #111113;
+  --surface: #18181b;
+  --surface-2: #232327;
+  --border: #2e2e33;
+  --input: #3f3f46;
+  --text: #f4f4f5;
+  --text-2: #a1a1aa;
+  --text-3: #71717a;
+
+  /* Brand accent on dark. Contrast: #7fd3b2 on #18181b 10:1; #073628 on #7fd3b2 7.6:1. */
+  --accent: #7fd3b2;
+  --accent-hover: #9fdec5;
+  --accent-ink: #073628;
+  --accent-soft: #123328;
+
+  --ok: #4ade80;
+  --info: #60a5fa;
+  --warn: #fbbf24;
+  --bad: #f87171;
+  --soft-mix: 14%;
+
+  --elevation-pop: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.5);
+  --overlay: rgb(0 0 0 / 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    color-scheme: dark;
+
+    --bg: #111113;
+    --surface: #18181b;
+    --surface-2: #232327;
+    --border: #2e2e33;
+    --input: #3f3f46;
+    --text: #f4f4f5;
+    --text-2: #a1a1aa;
+    --text-3: #71717a;
+
+    --accent: #7fd3b2;
+    --accent-hover: #9fdec5;
+    --accent-ink: #073628;
+    --accent-soft: #123328;
+
+    --ok: #4ade80;
+    --info: #60a5fa;
+    --warn: #fbbf24;
+    --bad: #f87171;
+    --soft-mix: 14%;
+
+    --elevation-pop: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.5);
+    --overlay: rgb(0 0 0 / 0.6);
+  }
+}
+
+@theme inline {
+  --font-sans: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Type scale (DESIGN 6): 12 meta, 14 tables/inputs, 15 body, 17 card titles, 20 sections, 24 page, 28 KPI */
+  --text-meta: 12px;
+  --text-meta--line-height: 1.5;
+  --text-body: 15px;
+  --text-body--line-height: 1.7;
+  --text-title: 17px;
+  --text-title--line-height: 1.5;
+  --text-section: 20px;
+  --text-section--line-height: 1.4;
+  --text-page: 24px;
+  --text-page--line-height: 1.35;
+  --text-kpi: 28px;
+  --text-kpi--line-height: 1.2;
+
+  /* Radius: 12 px cards, inputs, buttons, dialogs; 8 px chips and badges */
+  --radius-xs: 4px;
+  --radius-sm: var(--radius-chip);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: 16px;
+
+  --shadow-pop: var(--elevation-pop);
+
+  /* Project surfaces and text */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-faint: var(--text-3);
+  --color-brand: var(--accent);
+  --color-brand-hover: var(--accent-hover);
+  --color-brand-ink: var(--accent-ink);
+  --color-brand-soft: var(--accent-soft);
+  --color-overlay: var(--overlay);
+
+  /* Semantic status colours and their soft backgrounds */
+  --color-ok: var(--ok);
+  --color-info: var(--info);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-ok-soft: color-mix(in srgb, var(--ok) var(--soft-mix), var(--surface));
+  --color-info-soft: color-mix(in srgb, var(--info) var(--soft-mix), var(--surface));
+  --color-warn-soft: color-mix(in srgb, var(--warn) var(--soft-mix), var(--surface));
+  --color-bad-soft: color-mix(in srgb, var(--bad) var(--soft-mix), var(--surface));
+
+  /* shadcn/ui semantic names */
+  --color-background: var(--surface);
+  --color-foreground: var(--text);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--text);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-ink);
+  --color-secondary: var(--surface-2);
+  --color-secondary-foreground: var(--text);
+  --color-muted: var(--surface-2);
+  --color-muted-foreground: var(--text-2);
+  --color-accent: var(--surface-2);
+  --color-accent-foreground: var(--text);
+  --color-destructive: var(--bad);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--accent);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg font-sans text-body text-foreground antialiased;
+    min-height: 100dvh;
+    letter-spacing: normal; /* no letter-spacing on Arabic (DESIGN 6) */
+  }
+
+  /* Focus: 2 px accent ring with a 2 px offset, keyboard only */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Tables, KPIs, timers: Western tabular digits */
+  table,
+  time,
+  [data-slot="table-cell"] {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  /* LTR value inputs (times, numbers, e-mails, passwords) stay LTR but align with the RTL form */
+  input[type="time"],
+  input[type="number"],
+  input[type="email"],
+  input[type="password"],
+  input[type="tel"],
+  input[type="url"] {
+    direction: ltr;
+    text-align: end;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--text);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+/* Western tabular digits for data cells, KPIs and timers */
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Editable fields for user-written text: each paragraph takes the direction of its own text (an English reply is
+   LTR), while an empty field and its placeholder keep the page direction (RTL). Use on inputs/textareas instead of
+   dir="auto", which turns an empty field LTR. */
+@utility bidi-auto {
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

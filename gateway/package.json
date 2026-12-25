@@ -1,0 +1,36 @@
+{
+  "name": "salesai-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI Sales CRM WhatsApp gateway: owns Baileys sessions, exposes a token-protected HTTP API on 127.0.0.1 and posts signed events to the CRM API.",
+  "type": "module",
+  "main": "dist/server.js",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p test/tsconfig.json --noEmit",
+    "sink": "node dev/webhook-sink.mjs"
+  },
+  "dependencies": {
+    "@hapi/boom": "^9.1.4",
+    "@whiskeysockets/baileys": "7.0.0-rc14",
+    "fastify": "^5.12.5",
+    "jimp": "^1.6.1",
+    "pino": "^10.4.0",
+    "qrcode": "^1.5.4",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.1",
+    "@types/qrcode": "^1.5.6",
+    "pino-pretty": "^13.1.3",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.3"
+  }
+}

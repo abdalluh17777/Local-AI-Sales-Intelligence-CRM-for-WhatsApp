@@ -1,0 +1,49 @@
+# Toolchain, caches and models: recreated by scripts\setup.ps1
+/tools/
+/cache/
+/models/*
+!/models/Modelfile
+
+# Runtime data: database, secrets, attachments, backups, logs
+/data/
+
+# WhatsApp session keys and gateway state (secret)
+/gateway/auth/
+/gateway/data/
+.tmp-tests/
+
+# Logs
+*.log
+*.log.[0-9]*
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+dist-react-dev/
+*.tsbuildinfo
+playwright-report/
+test-results/
+blob-report/
+
+# Databases and secrets, wherever they end up
+*.sqlite
+*.sqlite-*
+.env
+.env.*
+!.env.example
+
+# OS and editors
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

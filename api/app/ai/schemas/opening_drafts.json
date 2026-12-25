@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "opening_drafts",
+  "type": "object",
+  "properties": {
+    "drafts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "style": {
+            "type": "string",
+            "enum": [
+              "مباشرة",
+              "مبنية على المشروع",
+              "مبنية على مشكلة التسليمات"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 450
+          },
+          "cited_field": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "cited_fact": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "required": [
+          "style",
+          "text",
+          "cited_field",
+          "cited_fact"
+        ]
+      },
+      "minItems": 3,
+      "maxItems": 3
+    }
+  },
+  "required": [
+    "drafts"
+  ]
+}

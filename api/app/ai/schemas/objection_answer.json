@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "objection_answer",
+  "type": "object",
+  "properties": {
+    "answer": {
+      "type": "string",
+      "maxLength": 600
+    },
+    "cited_facts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 400
+      },
+      "minItems": 0,
+      "maxItems": 4
+    },
+    "needs_team": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "answer",
+    "cited_facts",
+    "needs_team"
+  ]
+}

@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.woff2 binary
+api/openapi.json linguist-generated
+web/src/lib/api/types.gen.ts linguist-generated
+*.lock linguist-generated
+package-lock.json linguist-generated

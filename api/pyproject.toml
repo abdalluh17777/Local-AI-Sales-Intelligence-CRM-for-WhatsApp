@@ -1,0 +1,79 @@
+[project]
+name = "salesai-api"
+version = "0.1.0"
+description = "AI Sales CRM - FastAPI backend (REST, WebSocket, SQLite + FTS5)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "sqlalchemy>=2.0",
+    "alembic",
+    "pydantic>=2",
+    "pydantic-settings",
+    "httpx",
+    "argon2-cffi",
+    "itsdangerous",
+    "openpyxl",
+    "jinja2",
+    "python-multipart",
+    "python-ulid",
+    "python-dateutil",
+    "tzdata",
+    "playwright>=1.63.0",
+    "aiosmtplib>=3",
+]
+
+[project.optional-dependencies]
+# Voice notes: faster-whisper on the GPU (CUDA 12).
+# Installed by scripts\update.ps1 with `uv sync --extra voice` (a plain `uv sync` would remove them).
+voice = [
+    "faster-whisper>=1.2.1",
+    # CUDA 12 runtime for CTranslate2 (app.voice.engine adds the wheels' bin folders to the DLL search path)
+    "nvidia-cublas-cu12>=12.9.2.10",
+    "nvidia-cudnn-cu12>=9,<10",
+    # faster-whisper 1.2.1 passes av.open(metadata_errors=...), which PyAV 19 removed
+    "av<19",
+]
+
+[project.scripts]
+salesai-api = "app.__main__:main"
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "anyio",
+    "ruff",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = [
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["B008", "B904", "UP046", "UP047"]
+
+[tool.ruff.lint.per-file-ignores]
+"alembic/versions/*.py" = ["E501"]
+"app/demo.py" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+known-third-party = ["alembic"]

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>عرض سعر {{ quote.number }}</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  :root { --accent: #0f766e; --ink: #1c1c1f; --muted: #5b5b66; --line: #e3e3e6; --soft: #f3f8f7; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", Arial, sans-serif; color: var(--ink);
+         font-size: 12.5px; line-height: 1.6; margin: 0; background: #fff; }
+  .num { direction: ltr; unicode-bidi: embed; font-variant-numeric: tabular-nums; }
+  header { display: flex; justify-content: space-between; align-items: flex-start;
+           border-bottom: 3px solid var(--accent); padding-bottom: 12px; margin-bottom: 18px; }
+  .brand { font-size: 24px; font-weight: 700; color: var(--accent); }
+  .brand small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+  .doc { text-align: left; }
+  .doc h1 { margin: 0; font-size: 20px; }
+  .doc div { color: var(--muted); }
+  .parties { display: flex; gap: 16px; margin-bottom: 18px; }
+  .card { flex: 1; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+  .card h2 { margin: 0 0 6px; font-size: 13px; color: var(--accent); }
+  .card p { margin: 2px 0; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+  th { background: var(--soft); color: var(--accent); font-weight: 600; text-align: right; }
+  th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; vertical-align: top; }
+  td.n, th.n { text-align: left; white-space: nowrap; }
+  .totals { width: 46%; margin-right: auto; margin-left: 0; }
+  .totals td { border: none; padding: 4px 10px; }
+  .totals tr.grand td { border-top: 2px solid var(--accent); font-weight: 700; font-size: 14px; }
+  .vat { color: var(--muted); font-size: 11.5px; margin: 0 0 14px; }
+  .notes { border: 1px dashed var(--line); border-radius: 12px; padding: 10px 14px; white-space: pre-wrap; }
+  footer { margin-top: 26px; color: var(--muted); font-size: 11px; border-top: 1px solid var(--line);
+           padding-top: 8px; display: flex; justify-content: space-between; }
+  .status { display: inline-block; padding: 1px 10px; border-radius: 999px; background: var(--soft);
+            color: var(--accent); font-size: 11px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">{{ brand.company or "معمار" }}
+    <small>منصة التسليمات والملاحظات والصيانة والإيجارات لشركات التطوير العقاري</small>
+  </div>
+  <div class="doc">
+    <h1>عرض سعر</h1>
+    <div>رقم العرض: <span class="num">{{ quote.number }}</span></div>
+    <div>تاريخ الإصدار: <span class="num">{{ quote.issued_on }}</span></div>
+    <div>صالح حتى: <span class="num">{{ quote.valid_until }}</span> ({{ quote.valid_days }} يوماً)</div>
+    <div><span class="status">{{ status_ar }}</span></div>
+  </div>
+</header>
+
+<section class="parties">
+  <div class="card">
+    <h2>مقدَّم إلى</h2>
+    <p><strong>{{ company.name }}</strong></p>
+    {% if company.city %}<p>{{ company.city }}</p>{% endif %}
+    {% if contact %}<p>عناية: {{ contact.full_name }}{% if contact.role %} — {{ contact.role }}{% endif %}</p>{% endif %}
+    {% if contact_phone %}<p class="num">{{ contact_phone }}</p>{% endif %}
+    {% if company.website %}<p class="num">{{ company.website }}</p>{% endif %}
+  </div>
+  <div class="card">
+    <h2>الصفقة</h2>
+    <p>{{ deal.title }}</p>
+    {% if plan_ar %}<p>الخطة: {{ plan_ar }}</p>{% endif %}
+    {% if brand.sender_name %}<p>مسؤول الحساب: {{ brand.sender_name }}</p>{% endif %}
+  </div>
+</section>
+
+<table>
+  <thead>
+    <tr><th style="width:52%">البند</th><th class="n">الكمية</th><th class="n">سعر الوحدة (ر.س)</th><th class="n">الإجمالي (ر.س)</th></tr>
+  </thead>
+  <tbody>
+  {% for item in items %}
+    <tr>
+      <td>{{ item.description }}</td>
+      <td class="n num">{{ item.qty | qty }}</td>
+      <td class="n num">{{ item.unit_price_sar | money }}</td>
+      <td class="n num">{{ item.line_total_sar | money }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<table class="totals">
+  <tr><td>المجموع قبل الضريبة</td><td class="n num">{{ totals.net_sar | money }} ر.س</td></tr>
+  <tr><td>ضريبة القيمة المضافة ({{ vat_percent }}%)</td><td class="n num">{{ totals.vat_sar | money }} ر.س</td></tr>
+  <tr class="grand"><td>الإجمالي</td><td class="n num">{{ totals.total_sar | money }} ر.س</td></tr>
+</table>
+<p class="vat">{% if totals.prices_include_vat %}الأسعار شاملة ضريبة القيمة المضافة{% else %}الأسعار غير شاملة ضريبة القيمة المضافة{% endif %}. الأسعار بالريال السعودي، والسعر النهائي ما يُتفق عليه في العقد.</p>
+
+{% if quote.notes %}
+<div class="notes">{{ quote.notes }}</div>
+{% endif %}
+
+{% if brand.signature %}
+<p style="margin-top:18px; white-space:pre-wrap">{{ brand.signature }}</p>
+{% endif %}
+
+<footer>
+  <span>{{ brand.company or "معمار" }} — memar.example</span>
+  <span class="num">{{ quote.number }}</span>
+</footer>
+</body>
+</html>

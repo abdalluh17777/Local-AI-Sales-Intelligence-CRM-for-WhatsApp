@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "email_draft",
+  "type": "object",
+  "properties": {
+    "subject": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120
+    },
+    "body_text": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 2000
+    },
+    "body_markdown": {
+      "type": "string",
+      "maxLength": 2400
+    },
+    "cited_fact": {
+      "type": "string",
+      "maxLength": 400
+    }
+  },
+  "required": [
+    "subject",
+    "body_text",
+    "body_markdown",
+    "cited_fact"
+  ]
+}

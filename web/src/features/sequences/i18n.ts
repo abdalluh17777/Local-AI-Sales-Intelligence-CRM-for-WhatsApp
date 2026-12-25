@@ -1,0 +1,155 @@
+// Strings of the sequences screens (التسلسلات). Enrollment states come from shared-wa `wa.enrollmentState`.
+
+/** "يوم واحد" / "يومين" / "3 أيام" / "11 يوماً" (Arabic number agreement, Western digits). */
+export function daysText(n: number): string {
+  if (n === 1) return "يوم واحد";
+  if (n === 2) return "يومين";
+  if (n >= 3 && n <= 10) return `${n} أيام`;
+  return `${n} يوماً`;
+}
+
+export const st = {
+  list: {
+    newSequence: "تسلسل جديد",
+    tableLabel: "قائمة التسلسلات",
+    empty: "لا توجد تسلسلات بعد — أنشئ أول تسلسل متابعة يتوقف عند الرد",
+    active: "نشط",
+    inactive: "متوقف",
+    noEnrollments: "لا تسجيلات",
+    cols: {
+      name: "الاسم",
+      status: "الحالة",
+      steps: "الخطوات",
+      enrollments: "التسجيلات",
+      updated: "آخر تعديل",
+    },
+  },
+
+  builder: {
+    newTitle: "تسلسل جديد",
+    description: "خطوات متابعة متتابعة بقوالب محددة، تتوقف تلقائياً عند الرد",
+    back: "التسلسلات",
+    loadFailed: "تعذر تحميل التسلسل",
+    detailsTitle: "بيانات التسلسل",
+    name: "اسم التسلسل",
+    nameRequired: "اكتب اسماً للتسلسل",
+    descriptionLabel: "الوصف",
+    isActive: "التسلسل نشط",
+    isActiveHint: "إيقاف التسلسل يوقف إرسال خطواته دون إلغاء التسجيلات",
+    save: "حفظ التسلسل",
+    saving: "جارٍ الحفظ…",
+    saved: "حُفظ التسلسل",
+    created: "أُنشئ التسلسل",
+    delete: "حذف التسلسل",
+    deleteTitle: "حذف هذا التسلسل؟",
+    deleteBody: "يُحذف التسلسل وخطواته نهائياً. أوقف التسجيلات النشطة أولاً.",
+    deleted: "حُذف التسلسل",
+    enroll: "تسجيل شركات",
+    leave: "مغادرة دون حفظ",
+    leaveBody: "في هذا التسلسل تغييرات لم تُحفظ. إذا غادرت الصفحة فستضيع.",
+  },
+
+  steps: {
+    title: "الخطوات",
+    description: "تُرسل الخطوات بالترتيب؛ اسحب الخطوة أو استخدم الأسهم لتغيير ترتيبها",
+    listLabel: "خطوات التسلسل",
+    step: (n: number) => `الخطوة ${n}`,
+    add: "إضافة خطوة",
+    empty: "لا توجد خطوات بعد. أضف الخطوة الأولى واختر قالبها.",
+    atLeastOne: "أضف خطوة واحدة على الأقل",
+    delay: "التأخير بالأيام",
+    relativeTo: "يُحسب التأخير",
+    relative: { send: "بعد الإرسال", read: "بعد القراءة" } as Record<string, string>,
+    template: "القالب",
+    templatePlaceholder: "اختر قالباً",
+    templateRequired: "اختر قالباً لهذه الخطوة",
+    delayInvalid: "التأخير عدد صحيح من 0 فأكثر",
+    noTemplates: "لا توجد قوالب مفعّلة؛ أنشئ قالباً أولاً من شاشة القوالب",
+    summary: (days: number, rel: string, first: boolean) => {
+      const what = `${rel === "read" ? "قراءة" : "إرسال"} ${first ? "آخر رسالة للشركة" : "الخطوة السابقة"}`;
+      return days === 0 ? `تُرسل فور ${what}` : `تُرسل بعد ${daysText(days)} من ${what}`;
+    },
+    moveUp: (n: number) => `نقل الخطوة ${n} للأعلى`,
+    moveDown: (n: number) => `نقل الخطوة ${n} للأسفل`,
+    remove: (n: number) => `حذف الخطوة ${n}`,
+    drag: (n: number) => `سحب الخطوة ${n} لإعادة ترتيبها`,
+    dnd: {
+      instructions: "لإعادة الترتيب بلوحة المفاتيح: اضغط المسافة لالتقاط الخطوة، ثم الأسهم للتحريك، ثم المسافة للإفلات أو Escape للإلغاء.",
+      picked: (n: number) => `التُقطت الخطوة ${n}`,
+      over: (n: number, pos: number) => `الخطوة ${n} فوق الموضع ${pos}`,
+      dropped: (n: number, pos: number) => `أُفلتت الخطوة ${n} في الموضع ${pos}`,
+      cancelled: (n: number) => `أُلغي نقل الخطوة ${n}`,
+    },
+    stopOnReply: "إيقاف عند الرد",
+    stopOnReplyHint:
+      "يتوقف التسلسل لهذا الشخص تلقائياً عند أول رد أو طلب إلغاء اشتراك. هذا الخيار مفروض دائماً ولا يمكن إيقافه.",
+    locked: "مقفل",
+  },
+
+  enroll: {
+    title: "تسجيل في التسلسل",
+    description: "تُختار لكل شركة قناة الجوال المتحقق منها، وتُستبعد الأرقام المحظورة والمسجّلة مسبقاً",
+    tabCompanies: "شركات",
+    tabCampaign: "من حملة",
+    companies: "الشركات المختارة",
+    noCompanies: "لم تُختر شركات بعد",
+    addCompany: "أضف شركة",
+    removeCompany: (name: string) => `إزالة ${name}`,
+    campaign: "الحملة",
+    campaignPlaceholder: "اختر حملة",
+    noCampaigns: "لا توجد حملات",
+    statuses: "مستلمو الحملة الذين حالتهم",
+    status: { sent: "أُرسلت", delivered: "وصلت", read: "قُرئت" } as Record<string, string>,
+    statusRequired: "اختر حالة واحدة على الأقل",
+    submit: "تسجيل",
+    submitting: "جارٍ التسجيل…",
+    close: "تم",
+    again: "تسجيل المزيد",
+    enrolled: (n: string) => `سُجّلت ${n} شركة في التسلسل`,
+    skipped: (n: string) => `تُخطّيت ${n}`,
+    skipReason: {
+      not_found: "الشركة غير موجودة",
+      no_mobile: "لا يوجد رقم صالح على واتساب",
+      no_channel: "لا توجد قناة تواصل صالحة",
+      opted_out: "ألغى الاشتراك أو الرقم محظور",
+      already_enrolled: "مسجّلة مسبقاً في هذا التسلسل",
+    } as Record<string, string>,
+    company: (id: string) => `شركة رقم ${id}`,
+  },
+
+  enrollments: {
+    title: "التسجيلات",
+    description: "الشركات المسجّلة في هذا التسلسل وموضع كل منها",
+    tableLabel: "تسجيلات التسلسل",
+    stateLabel: "الحالة",
+    stateAll: "كل الحالات",
+    empty: "لا توجد تسجيلات بعد — سجّل شركات أو مستلمي حملة",
+    emptyFiltered: "لا توجد تسجيلات بهذه الحالة",
+    stop: "إيقاف",
+    stopLabel: (name: string) => `إيقاف تسجيل ${name}`,
+    stopTitle: "إيقاف هذا التسجيل؟",
+    stopBody: (name: string) => `لن تُرسل خطوات أخرى إلى «${name}» من هذا التسلسل.`,
+    stopped: "أُوقف التسجيل",
+    progress: (cur: string, total: string) => `${cur}/${total}`,
+    progressLabel: (cur: string, total: string) => `الخطوة ${cur} من ${total}`,
+    cols: {
+      company: "الشركة",
+      contact: "جهة الاتصال",
+      step: "الخطوة",
+      state: "الحالة",
+      reason: "سبب التوقف",
+      next: "الإرسال التالي",
+      actions: "إجراءات",
+    },
+    stopReason: {
+      reply: "ردّ العميل",
+      opt_out: "ألغى الاشتراك",
+      manual: "يدوياً",
+      no_channel: "لا توجد قناة صالحة",
+      missing_template: "القالب غير موجود",
+      render_failed: "تعذر توليد النص",
+      send_failed: "فشل الإرسال",
+      record_failed: "تعذر تسجيل الإرسال",
+    } as Record<string, string>,
+  },
+};

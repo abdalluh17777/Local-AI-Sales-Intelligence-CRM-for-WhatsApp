@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "call_note_structure",
+  "type": "object",
+  "properties": {
+    "interaction": {
+      "type": "object",
+      "properties": {
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "reached_decision_maker",
+            "interested",
+            "demo_booked",
+            "callback",
+            "not_interested",
+            "wrong_person",
+            "no_answer",
+            "other"
+          ]
+        },
+        "next_action": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "contacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "role": {
+                "type": "string",
+                "maxLength": 320
+              },
+              "phone": {
+                "type": "string",
+                "maxLength": 320
+              },
+              "email": {
+                "type": "string",
+                "maxLength": 320
+              }
+            },
+            "required": [
+              "name",
+              "role",
+              "phone",
+              "email"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 10
+        }
+      },
+      "required": [
+        "outcome",
+        "next_action",
+        "contacts"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 600
+    }
+  },
+  "required": [
+    "interaction",
+    "summary"
+  ]
+}

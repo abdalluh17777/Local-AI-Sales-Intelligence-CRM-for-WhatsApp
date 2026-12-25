@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "thread_summary",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "maxLength": 600
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 300
+      },
+      "minItems": 0,
+      "maxItems": 10
+    },
+    "next_step": {
+      "type": "string",
+      "maxLength": 300
+    }
+  },
+  "required": [
+    "summary",
+    "open_questions",
+    "next_step"
+  ]
+}

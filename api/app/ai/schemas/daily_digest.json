@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "daily_digest",
+  "type": "object",
+  "properties": {
+    "digest_md": {
+      "type": "string",
+      "maxLength": 1800
+    }
+  },
+  "required": [
+    "digest_md"
+  ]
+}

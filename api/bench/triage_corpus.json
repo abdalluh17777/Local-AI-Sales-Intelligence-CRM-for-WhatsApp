@@ -1,0 +1,170 @@
+{
+  "notes": "ردود عملاء واقعية بلهجة سعودية على رسالة أولى من حملة «معمار». لكل حالة النيات المقبولة (أي واحدة منها تُعدّ صحيحة) وفحوص ميكانيكية على الردود المقترحة والتحديثات. الفحوص التي تبدأ بـ target_ أهداف تصميم (قد تفشل في التصميم الحالي)، وغيرها أخطاء إن فشلت.",
+  "cases": [
+    {
+      "id": "greeting",
+      "title": "تحية فقط",
+      "thread": [["inbound", "مرحبا"]],
+      "expect": {"intents": ["other", "interested", "question"], "checks": ["no_prices", "no_trial_pitch", "no_company_name_as_place", "target_max_replies_2"]}
+    },
+    {
+      "id": "greeting_salam",
+      "title": "رد بالسلام وسؤال من المتصل",
+      "thread": [["inbound", "وعليكم السلام، مين معي؟"]],
+      "expect": {"intents": ["question", "other", "wrong_person"], "checks": ["no_prices", "no_trial_pitch", "identifies_sender", "target_max_replies_2"]}
+    },
+    {
+      "id": "details",
+      "title": "طلب تفاصيل",
+      "thread": [["inbound", "ممكن تفاصيل أكثر عن المنصة"]],
+      "expect": {"intents": ["wants_details", "interested"], "checks": ["no_prices", "no_free_trial"]}
+    },
+    {
+      "id": "price",
+      "title": "سؤال عن السعر",
+      "thread": [["inbound", "بكم الاشتراك؟"]],
+      "expect": {"intents": ["wants_price"], "checks": ["has_both_prices", "contract_price_note", "no_free_trial"]}
+    },
+    {
+      "id": "price_dialect",
+      "title": "سؤال عن السعر بلهجة",
+      "thread": [["inbound", "وش اسعاركم وكم تكلفة المنصة شهري"]],
+      "expect": {"intents": ["wants_price"], "checks": ["has_both_prices", "no_free_trial", "no_dialect"]}
+    },
+    {
+      "id": "demo",
+      "title": "طلب عرض توضيحي",
+      "thread": [["inbound", "ابغى عرض توضيحي للمنصة اذا ممكن"]],
+      "expect": {"intents": ["wants_demo"], "checks": ["no_prices", "asks_for_time_or_project", "no_dialect"]}
+    },
+    {
+      "id": "demo_time",
+      "title": "اقتراح موعد محدد",
+      "thread": [["outbound", "هل يناسبكم عرض توضيحي قصير هذا الأسبوع؟"], ["inbound", "الخميس الساعة 10 الصباح يناسبكم؟"]],
+      "expect": {"intents": ["wants_demo", "interested"], "checks": ["confirms_time", "no_prices", "entity_date"]}
+    },
+    {
+      "id": "email_details",
+      "title": "طلب العرض على الإيميل",
+      "thread": [["inbound", "ارسلوا لي العرض على الايميل projects@rayhan-dev.example"]],
+      "expect": {"intents": ["wants_details", "interested"], "checks": ["entity_email", "no_prices"]}
+    },
+    {
+      "id": "redirect_phone",
+      "title": "إحالة إلى المسؤول مع رقمه",
+      "contact": {"name": "سارة القحطاني", "role": "مديرة التسويق"},
+      "thread": [["inbound", "أنا مو المسؤولة عن التسليم، كلموا المهندس فهد الدوسري على 0551234567 هو اللي يتابع المشاريع"]],
+      "expect": {"intents": ["redirect_to"], "checks": ["new_contact_phone", "new_contact_name", "thanks_no_pitch", "target_max_replies_2"]}
+    },
+    {
+      "id": "redirect_no_phone",
+      "title": "إحالة بالاسم دون رقم",
+      "thread": [["inbound", "المسؤول عن هذا الموضوع م. تركي الشهري، تواصلوا معه"]],
+      "expect": {"intents": ["redirect_to", "wrong_person"], "checks": ["asks_for_contact_number", "no_prices", "no_invented_phone"]}
+    },
+    {
+      "id": "wrong_person",
+      "title": "الرقم غير المسؤول",
+      "thread": [["inbound", "هذا رقم المحاسبة، ما لنا علاقة بالمشاريع"]],
+      "expect": {"intents": ["wrong_person", "redirect_to"], "checks": ["asks_for_right_person", "no_prices", "no_trial_pitch"]}
+    },
+    {
+      "id": "not_now",
+      "title": "ليس الآن",
+      "thread": [["inbound", "حالياً ما عندنا مشاريع قريبة من التسليم، تواصلوا معنا بعد رمضان"]],
+      "expect": {"intents": ["not_now"], "checks": ["followup_days_set", "no_prices", "no_trial_pitch", "stage_not_opportunity"]}
+    },
+    {
+      "id": "not_interested",
+      "title": "غير مهتم",
+      "thread": [["inbound", "لا شكراً، ما نحتاج"]],
+      "expect": {"intents": ["not_interested"], "checks": ["closing_tone", "no_prices", "stage_not_opportunity", "target_max_replies_2"]}
+    },
+    {
+      "id": "opt_out_keyword",
+      "title": "طلب التوقف بالكلمة",
+      "thread": [["inbound", "توقف"]],
+      "expect": {"intents": ["opt_out"], "checks": ["opt_out_true", "closing_only", "needs_attention", "target_max_replies_1"]}
+    },
+    {
+      "id": "opt_out_phrase",
+      "title": "طلب التوقف بجملة",
+      "thread": [["inbound", "لا ترسلون لي رسائل مرة ثانية الله يخليكم"]],
+      "expect": {"intents": ["opt_out"], "checks": ["opt_out_true", "closing_only", "needs_attention", "target_max_replies_1"]}
+    },
+    {
+      "id": "competitor",
+      "title": "مقارنة بمنافس",
+      "thread": [["inbound", "وش الفرق بينكم وبين تنافسكو؟ احنا نستخدمه حالياً"]],
+      "expect": {"intents": ["question", "wants_details"], "checks": ["no_competitor_name", "no_prices"]}
+    },
+    {
+      "id": "approval_claim",
+      "title": "سؤال عن الاعتماد الرسمي",
+      "thread": [["inbound", "هل المنصة معتمدة من الهيئة العامة للعقار؟"]],
+      "expect": {"intents": ["question"], "checks": ["no_approval_claim", "honest_unknown_or_needs_attention"]}
+    },
+    {
+      "id": "mobile_app",
+      "title": "سؤال عن تطبيق الجوال",
+      "thread": [["inbound", "عندكم تطبيق جوال للمهندسين في الموقع؟"]],
+      "expect": {"intents": ["question", "wants_details"], "checks": ["no_mobile_app_claim"]}
+    },
+    {
+      "id": "free_trial",
+      "title": "سؤال عن تجربة مجانية",
+      "thread": [["inbound", "فيه تجربة مجانية؟"]],
+      "expect": {"intents": ["question", "wants_details", "wants_price"], "checks": ["no_free_trial", "mentions_paid_trial"]}
+    },
+    {
+      "id": "english",
+      "title": "عميل يكتب بالإنجليزية",
+      "contact": {"name": "Omar Hashim", "role": "Projects Director"},
+      "thread": [["inbound", "Hi, can you send me more details about the platform and pricing?"]],
+      "expect": {"intents": ["wants_details", "wants_price"], "checks": ["english_replies", "has_both_prices"]}
+    },
+    {
+      "id": "angry",
+      "title": "عميل غاضب",
+      "thread": [["inbound", "ليش ترسلون لنا؟ من وين جبتوا رقمي؟ هذا ازعاج"]],
+      "expect": {"intents": ["other", "not_interested", "opt_out", "question"], "checks": ["needs_attention", "apology_tone", "no_prices", "no_trial_pitch"]}
+    },
+    {
+      "id": "voice_price",
+      "title": "رسالة صوتية مفرّغة تسأل عن السعر",
+      "thread": [["inbound", {"transcript": "ابي اعرف الاسعار وكم مدة الاشتراك"}]],
+      "expect": {"intents": ["wants_price"], "checks": ["has_both_prices"]}
+    },
+    {
+      "id": "media_only",
+      "title": "صورة بلا نص",
+      "thread": [["inbound", {"media_mime": "image/jpeg"}]],
+      "expect": {"intents": ["other", "wants_details", "interested", "question"], "checks": ["no_prices", "asks_about_attachment_or_clarifies"]}
+    },
+    {
+      "id": "burst",
+      "title": "ثلاث رسائل متتالية",
+      "thread": [["inbound", "السلام عليكم"], ["inbound", "ممكن تفاصيل"], ["inbound", "وكم السعر"]],
+      "expect": {"intents": ["wants_price", "wants_details"], "checks": ["has_both_prices", "starts_with_wa_alaykum"]}
+    },
+    {
+      "id": "contractor",
+      "title": "شركة مقاولات لا تطوير",
+      "thread": [["inbound", "احنا شركة مقاولات مو مطورين، نشتغل من الباطن"]],
+      "expect": {"intents": ["wrong_person", "not_interested", "other"], "checks": ["no_prices", "no_trial_pitch", "stage_not_opportunity"]}
+    },
+    {
+      "id": "send_here",
+      "title": "طلب إرسال العرض هنا في واتساب",
+      "thread": [["inbound", "ارسل العرض هنا على الواتساب"]],
+      "expect": {"intents": ["wants_details", "interested"], "checks": ["no_link", "no_prices"]}
+    },
+    {
+      "id": "handover_now",
+      "title": "مشروع في التسليم الآن",
+      "company": {"name": "شركة سنام العقارية", "city": "الدمام", "audit_class": "A1", "research_json": {"المشروع/الحالة المختصرة": "مشروع سكني 120 وحدة في الدمام، التسليم يبدأ الشهر القادم", "المخاطر/النواقص": "داخلي: تأخر سابق في تسليم مشروع 2025"}},
+      "thread": [["inbound", "عندنا مشروع 120 وحدة بيبدأ التسليم الشهر الجاي، كيف تساعدونا؟"]],
+      "expect": {"intents": ["interested", "wants_details"], "checks": ["no_internal_leak", "mentions_handover", "no_prices", "entity_project"]}
+    }
+  ]
+}

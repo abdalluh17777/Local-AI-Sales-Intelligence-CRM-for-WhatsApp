@@ -1,0 +1,77 @@
+/*
+ * Chart tokens for the charts (reports, campaign timeline). Categorical slots follow the dataviz reference
+ * order (blue, orange, aqua, yellow), validated on the app surfaces (#ffffff light, #18181b dark): adjacent CVD
+ * dE >= 8.4, normal-vision dE >= 19.8. Light aqua/yellow are below 3:1, so every chart ships a table view and a
+ * legend. Sequential = one blue ramp (heatmap). Status colours stay the app's --ok/--info/--warn/--bad tokens.
+ * Dark values are declared for the explicit dark theme and for "auto" under a dark system preference. The dark
+ * sequential ramp is spaced by contrast against the card (#18181b): 1.13 (no sends) then 1.86, 2.4, 3.0, 3.8, 4.8,
+ * 6.2, 8.6, so the lowest data level stays distinguishable from an empty cell (1.64:1, was 1.31:1).
+ */
+.wa-viz {
+  --viz-1: #2a78d6;
+  --viz-2: #eb6834;
+  --viz-3: #1baf7a;
+  --viz-4: #eda100;
+  --viz-grid: #e4e4e7;
+  --viz-axis: #a1a1aa;
+  --viz-seq-0: #f1f1f3;
+  --viz-seq-1: #cde2fb;
+  --viz-seq-2: #9ec5f4;
+  --viz-seq-3: #6da7ec;
+  --viz-seq-4: #3987e5;
+  --viz-seq-5: #256abf;
+  --viz-seq-6: #184f95;
+  --viz-seq-7: #0d366b;
+}
+
+:root[data-theme="dark"] .wa-viz {
+  --viz-1: #3987e5;
+  --viz-2: #d95926;
+  --viz-3: #199e70;
+  --viz-4: #c98500;
+  --viz-grid: #2e2e33;
+  --viz-axis: #71717a;
+  --viz-seq-0: #232327;
+  --viz-seq-1: #1c4679;
+  --viz-seq-2: #215697;
+  --viz-seq-3: #2464b2;
+  --viz-seq-4: #2874d1;
+  --viz-seq-5: #3f86dd;
+  --viz-seq-6: #609ce5;
+  --viz-seq-7: #8cb8ee;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] .wa-viz {
+    --viz-1: #3987e5;
+    --viz-2: #d95926;
+    --viz-3: #199e70;
+    --viz-4: #c98500;
+    --viz-grid: #2e2e33;
+    --viz-axis: #71717a;
+    --viz-seq-0: #232327;
+    --viz-seq-1: #0d366b;
+    --viz-seq-2: #104281;
+    --viz-seq-3: #184f95;
+    --viz-seq-4: #1c5cab;
+    --viz-seq-5: #2a78d6;
+    --viz-seq-6: #5598e7;
+    --viz-seq-7: #9ec5f4;
+  }
+}
+
+/* Recharts text inherits the app font; axis text uses the muted text token, never a series colour. */
+.wa-viz .recharts-text {
+  font-family: inherit;
+  fill: var(--text-2);
+  font-size: 12px;
+}
+.wa-viz .recharts-cartesian-axis-line,
+.wa-viz .recharts-cartesian-axis-tick-line {
+  stroke: var(--viz-axis);
+}
+.wa-viz .recharts-surface:focus,
+.wa-viz .recharts-wrapper:focus,
+.wa-viz *:focus:not(:focus-visible) {
+  outline: none;
+}
